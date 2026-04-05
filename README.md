@@ -16,6 +16,8 @@ This project is a web app that searches recipes through Spoonacular APIs:
 - Recipe details view with cooking time and calories.
 - CLI test command for quick terminal usage.
 
+- See the live app hosted on Render here: https://recipe-radar-g9gm.onrender.com/
+
 ## Tech Stack
 
 - FastAPI
