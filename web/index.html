@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Recipe Radar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="bg-shape bg-shape-a"></div>
+    <div class="bg-shape bg-shape-b"></div>
+
+    <main class="page">
+      <section class="hero">
+        <p class="eyebrow">SPOONACULAR RECIPE FINDER</p>
+        <h1>Recipe Radar</h1>
+        <p class="subtitle">Enter ingredients and instantly discover recipes you can cook right now.</p>
+      </section>
+
+      <section class="search-panel">
+        <form id="search-form" class="search-form">
+          <div class="field-row">
+            <label for="ingredients">Ingredients (comma-separated)</label>
+            <input
+              id="ingredients"
+              name="ingredients"
+              placeholder="e.g. tomato,mozzarella,basil"
+              value="tomato,mozzarella,basil"
+              required
+            />
+          </div>
+
+          <div class="field-row">
+            <label for="diet">Diet (optional)</label>
+            <select id="diet" name="diet">
+              <option value="">Any</option>
+              <option value="gluten free">Gluten Free</option>
+              <option value="ketogenic">Ketogenic</option>
+              <option value="vegetarian">Vegetarian</option>
+              <option value="lacto-vegetarian">Lacto-Vegetarian</option>
+              <option value="ovo-vegetarian">Ovo-Vegetarian</option>
+              <option value="vegan">Vegan</option>
+              <option value="pescetarian">Pescetarian</option>
+              <option value="paleo">Paleo</option>
+              <option value="primal">Primal</option>
+              <option value="whole30">Whole30</option>
+            </select>
+          </div>
+
+          <div class="field-row">
+            <label>Ingredient match mode</label>
+            <div class="mode-toggle" role="radiogroup" aria-label="Ingredient match mode">
+              <label class="mode-option">
+                <input type="radio" name="match-mode" value="flexible" checked />
+                <span>Flexible (allow missing ingredients)</span>
+              </label>
+              <label class="mode-option">
+                <input type="radio" name="match-mode" value="strict" />
+                <span>Strict (listed ingredients only)</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <label for="intolerances">Allergens / intolerances (optional)</label>
+            <input
+              id="intolerances"
+              name="intolerances"
+              placeholder="e.g. dairy,gluten,peanut"
+            />
+          </div>
+
+          <div class="field-row">
+            <label for="number">Number of results</label>
+            <input id="number" name="number" type="number" min="1" max="20" value="6" />
+          </div>
+
+          <button type="submit">Find recipes</button>
+        </form>
+
+        <p id="status" class="status">Ready to search.</p>
+      </section>
+
+      <section>
+        <div id="results" class="results"></div>
+      </section>
+    </main>
+
+    <template id="recipe-template">
+      <article class="card">
+        <img class="card-image" alt="Recipe image" />
+        <div class="card-body">
+          <h3 class="card-title"></h3>
+          <p class="meta"></p>
+          <p class="label">Estimated kcal / serving</p>
+          <p class="kcal"></p>
+          <p class="label">Used ingredients</p>
+          <p class="used"></p>
+          <p class="label">Missing ingredients</p>
+          <p class="missed"></p>
+          <button class="details-button" type="button">View details</button>
+        </div>
+      </article>
+    </template>
+
+    <dialog id="details-modal" class="details-modal">
+      <div class="details-header">
+        <h2 id="details-title">Recipe details</h2>
+        <button id="close-modal" class="close-modal" type="button">Close</button>
+      </div>
+      <div id="details-content" class="details-content"></div>
+    </dialog>
+
+    <script src="/static/app.js" defer></script>
+  </body>
+</html>
